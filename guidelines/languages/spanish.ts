@@ -19,6 +19,7 @@ export function createSpanishPrompt(context: PromptContext = {}): string {
 
 ### es-a1-001 — Greetings and personal introductions
 
+- **Before starting practice:** Briefly introduce the Spanish alphabet, the names and usual sounds of its letters, and the five vowel sounds. Explain that stress makes one syllable stand out: words ending in a vowel, n, or s usually take stress on the next-to-last syllable (HO-la), and most other words take stress on the last (ha-BLAR). Show how a written accent can mark an exception (a-DIÓS).
 - **Objective:** Exchange greetings and basic personal information with a supportive interlocutor.
 - **Vocabulary:** Greetings, names, countries, nationalities, languages, occupations.
 - **Grammar:** Present ser, llamarse, subject pronouns and basic subject omission; qué, cómo, de dónde; simple negation.
