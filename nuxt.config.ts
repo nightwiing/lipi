@@ -4,9 +4,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-09-16',
   devtools: { enabled: true },
 
-  modules: ['@pinia/nuxt', 'shadcn-nuxt', '@vite-pwa/nuxt'],
+  modules: ['@pinia/nuxt', 'shadcn-nuxt', '@vite-pwa/nuxt', '@nuxtjs/supabase'],
 
   runtimeConfig: {
+    testLearnerId: '7b815311-6342-4554-8007-88988194722b',
     geminiApiKey: process.env.G_API_KEY || '',
   },
 
@@ -46,6 +47,10 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/apple-touch-icon-180x180.png' },
       ],
     },
+  },
+
+  supabase: {
+    redirect: false,
   },
 
   pwa: {

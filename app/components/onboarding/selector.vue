@@ -17,14 +17,14 @@
   </fieldset>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends string | number">
 import { Button } from '@/components/ui/button'
 
 defineProps<{
   label: string
-  options: readonly { label: string; value: string }[]
+  options: readonly { label: string; value: T }[]
   disabled?: boolean
 }>()
 
-const model = defineModel<string>({ required: true })
+const model = defineModel<T>({ required: true })
 </script>

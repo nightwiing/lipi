@@ -1,10 +1,7 @@
-import {
-  tutorResponseSchema,
-  type TutorResponse,
-} from '../../shared/schemas/tutor-response'
-import { createGeminiTutorProvider } from '../providers/gemini-tutor-provider'
-import type { TutorConversationTurn } from '../providers/tutor-provider'
-import { createLanguageSystemPrompt, DEFAULT_LANGUAGE } from '../utils/language-system-prompt'
+import { tutorResponseSchema, type TutorResponse } from '../../../shared/schemas/tutor-response'
+import { createGeminiTutorProvider } from '../../providers/gemini-tutor-provider'
+import type { TutorConversationTurn } from '../../providers/tutor-provider'
+import { createLanguageSystemPrompt, DEFAULT_LANGUAGE } from '../../utils/language-system-prompt'
 
 class TutorOutputError extends Error {
   constructor(

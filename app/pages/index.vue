@@ -56,8 +56,10 @@ import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { useLanguageStore } from '@/stores/language'
 
 definePageMeta({
-  middleware: () => {
-    if (!useLanguageStore().isComplete) return navigateTo('/onboarding')
+  middleware: async () => {
+    const store = useLanguageStore()
+    if (!store.learner) await store.fetchLearner()
+    if (!store.isComplete) return navigateTo('/onboarding')
   },
 })
 
