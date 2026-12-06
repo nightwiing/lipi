@@ -43,13 +43,19 @@ const loading = useLoadingStore()
 const languageStore = useLanguageStore()
 
 async function selectDuration(value: number) {
+  if (loading.isLoading) return
   languageStore.duration = value
-  await loading.during('Saving your preferences…', async () => {
+  loading.message = 'Saving your preferences…'
+  loading.isLoading = true
+
+  try {
     if (await languageStore.savePreferences()) {
-      await loading.during('Opening your home screen…', async () => {
-        await navigateTo('/', { replace: true })
-      })
+      loading.message = 'Opening your home screen…'
+      await navigateTo('/', { replace: true })
     }
-  })
+  } finally {
+    loading.isLoading = false
+    loading.message = ''
+  }
 }
 </script>

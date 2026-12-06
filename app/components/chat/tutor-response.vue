@@ -7,8 +7,12 @@ defineProps<{
 </script>
 
 <template>
-  <div class="min-w-0 space-y-4 break-words text-sm leading-6 [overflow-wrap:anywhere]">
-    <section v-if="response.answer.targetText || response.answer.translation || response.answer.explanation">
+  <div class="min-w-0 space-y-4 text-sm leading-6 wrap-anywhere">
+    <section
+      v-if="
+        response.answer.targetText || response.answer.translation || response.answer.explanation
+      "
+    >
       <p v-if="response.answer.targetText" class="font-medium">
         {{ response.answer.targetText }}
       </p>
@@ -90,7 +94,10 @@ defineProps<{
     <section v-if="response.examples.length" class="space-y-2">
       <h3 class="font-medium">Examples</h3>
       <ul class="space-y-2">
-        <li v-for="example in response.examples" :key="`${example.targetText}-${example.translation}`">
+        <li
+          v-for="example in response.examples"
+          :key="`${example.targetText}-${example.translation}`"
+        >
           <p>{{ example.targetText }}</p>
           <p class="text-muted-foreground">{{ example.translation }}</p>
         </li>

@@ -1,8 +1,10 @@
-import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
+import { FetchError } from 'ofetch'
+import { useLearnerStore, type LearnerProfile } from '@/stores/learner'
 import { durationOptions, languageList, levelList } from '#shared/utils/learner-preferences'
 
 export const useLanguageStore = defineStore('language', () => {
+  const learnerStore = useLearnerStore()
   const language = ref('')
   const level = ref('')
   const duration = ref(0)
@@ -16,22 +18,15 @@ export const useLanguageStore = defineStore('language', () => {
       durationOptions.some((option) => option.value === duration.value),
   )
 
-  const requestFetch = useRequestFetch()
-  const fetchProfile = () => requestFetch('/api/learner')
-  const learner = ref<Awaited<ReturnType<typeof fetchProfile>> | null>(null)
-
-  async function fetchLearner(preferredLanguage = language.value) {
-    const profile = await fetchProfile()
+  function applyPreferences(preferences: LearnerProfile['preferences']) {
+    const preferredLanguage = language.value
     const preference = preferredLanguage
-      ? profile.preferences.find((row) => row.lang_code === preferredLanguage)
-      : profile.preferences.find((row) =>
-          languageList.some((option) => option.value === row.lang_code),
-        )
+      ? preferences.find((row) => row.lang_code === preferredLanguage)
+      : preferences.find((row) => languageList.some((option) => option.value === row.lang_code))
 
     if (preferredLanguage && !preference) {
       throw new Error('Could not load the selected language preference.')
     }
-    learner.value = profile
     language.value = preference?.lang_code ?? ''
     level.value = preference?.lang_level ?? ''
     duration.value = Number(preference?.daily_learning_duration ?? 0)
@@ -47,19 +42,16 @@ export const useLanguageStore = defineStore('language', () => {
         method: 'PUT',
         body: { language: language.value, level: level.value, duration: duration.value },
       })
-      await fetchLearner(language.value)
+      const profile = await learnerStore.fetchLearner()
+      applyPreferences(profile.preferences)
       return true
     } catch (error) {
-      const response = error instanceof Error && 'data' in error ? error.data : undefined
-      saveError.value =
-        response &&
-        typeof response === 'object' &&
-        'message' in response &&
-        typeof response.message === 'string'
-          ? response.message
-          : error instanceof Error
-            ? error.message
-            : 'Could not save learner preferences'
+      if (error instanceof FetchError && typeof error.data?.message === 'string') {
+        saveError.value = error.data.message
+      } else {
+        saveError.value =
+          error instanceof Error ? error.message : 'Could not save learner preferences'
+      }
       return false
     } finally {
       saving.value = false
@@ -77,7 +69,6 @@ export const useLanguageStore = defineStore('language', () => {
     saving,
     saveError,
     savePreferences,
-    learner,
-    fetchLearner,
+    applyPreferences,
   }
 })

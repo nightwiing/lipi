@@ -1,18 +1,9 @@
 <template>
-  <div :inert="loading.message !== undefined">
+  <div :inert="loading.isLoading">
     <NuxtPage />
   </div>
-  <div
-    v-if="loading.message !== undefined"
-    role="status"
-    class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-background text-foreground"
-  >
-    <span
-      aria-hidden="true"
-      class="size-8 rounded-full border-2 border-muted border-t-primary motion-safe:animate-spin"
-    />
-    <p>{{ loading.message }}</p>
-  </div>
+
+  <AppLoading v-if="loading.isLoading" :loading-message="loading.message" />
 </template>
 
 <script setup lang="ts">
