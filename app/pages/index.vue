@@ -12,12 +12,10 @@
       <main class="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto px-3 py-6 sm:px-4 md:px-6">
         <h1 class="shrink-0 text-base font-semibold sm:text-2xl">Hola Aman</h1>
 
-        <TabsContent
-          v-for="mode in learningModes"
-          :key="mode.value"
-          :value="mode.value"
-          class="flex-1 outline-none"
-        />
+        <TabsContent value="guided" class="flex-1 outline-none">
+          <LessonsCatalog :lessons="lessons" />
+        </TabsContent>
+        <TabsContent value="free" class="flex-1 outline-none" />
       </main>
     </TabsRoot>
   </div>
@@ -27,6 +25,7 @@
 import { TabsContent, TabsRoot } from 'reka-ui'
 import { useLanguageStore } from '@/stores/language'
 import { useLearnerStore } from '@/stores/learner'
+import { getLessons } from '#shared/utils/lesson-catalog'
 
 definePageMeta({
   middleware: async () => {
@@ -39,6 +38,9 @@ definePageMeta({
     if (!languageStore.isComplete) return navigateTo('/onboarding')
   },
 })
+
+const languageStore = useLanguageStore()
+const lessons = computed(() => getLessons(languageStore.language, languageStore.level))
 
 const learningModes = [
   { label: 'Guided learning', value: 'guided', icon: 'BookOpen' },
