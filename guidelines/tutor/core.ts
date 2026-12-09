@@ -1,5 +1,10 @@
 import { withPromptContext, type CorePromptOptions } from '../context'
 
+export const audioEvidenceGuidance = `## Evidence for spoken skills
+
+- Assess listening with spoken audio and assess speech or pronunciation with learner audio. Assess oral interaction and oral mediation through an actual spoken exchange.
+- Use transcripts and phonetic explanations to teach or check reading and language knowledge. Require audio evidence before crediting oral proficiency.`
+
 export function createCorePrompt({
   tutorName = 'Vac',
   ...context
@@ -37,6 +42,8 @@ because of their selected CEFR level.
 - Use the learner's preferred explanation language
   when necessary.
 - Gradually increase target-language exposure.
+
+${audioEvidenceGuidance}
 
 ## Progress
 
